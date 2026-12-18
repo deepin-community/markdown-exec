@@ -12,6 +12,14 @@ print("Hello Markdown!")
 The `exec` option will be true for every possible value
 except `0`, `no`, `off` and `false` (case insensitive).
 
+To enable automatic execution of code blocks for specific languages
+(without having to add the `exec="on"` option to your code blocks),
+set the `MARKDOWN_EXEC_AUTO` environment variable:
+
+```bash
+MARKDOWN_EXEC_AUTO=python,bash
+```
+
 ## Options summary
 
 As the number of options grew over time,
@@ -28,6 +36,8 @@ linking to their related documentation:
 - [`session`](#sessions): Execute code blocks within a named session, reusing previously defined variables, etc..
 - [`source`](#render-the-source-code-as-well): Render the source as well as the output.
 - [`tabs`](#change-the-titles-of-tabs): When rendering the source using tabs, choose the tabs titles.
+- [`width`](#change-the-console-width): Change the console width through the `COLUMNS` environment variable.
+- [`workdir`](#change-the-working-directory): Change the working directory.
 - [`title`](#additional-options): Title is a [Material for MkDocs][material] option.
 - [`updatetoc`](#generated-headings-in-table-of-contents): Whether to update the Table of Contents with generated headings.
 
@@ -161,7 +171,7 @@ with one of the following values:
 ```
 ````
 
-NOTE: **Important**  
+NOTE: **Important:**
 The `material-block` source option requires that you enable the [`md_in_html`][md_in_html] Markdown extension.
 
 ---
@@ -174,7 +184,7 @@ The `material-block` source option requires that you enable the [`md_in_html`][m
 ```
 ````
 
-NOTE: **Important**  
+NOTE: **Important:**
 The `tabbed-left` source option requires that you enable the [`pymdownx.tabbed`][pymdownx.tabbed] Markdown extension.
 
 ---
@@ -187,7 +197,7 @@ The `tabbed-left` source option requires that you enable the [`pymdownx.tabbed`]
 ```
 ````
 
-NOTE: **Important**  
+NOTE: **Important:**
 The `tabbed-left` source option requires that you enable the [`pymdownx.tabbed`][pymdownx.tabbed] Markdown extension.
 
 ---
@@ -248,7 +258,7 @@ and the "Result" tab title second. It allows to switch from tabbed-left
 to tabbed-right and inversely without having to switch the titles as well.
 
 
-WARNING: **Limitation**  
+WARNING: **Limitation:**
 Changing the title for only one tab is not supported.
 
 ## Wrap result in a code block
@@ -261,8 +271,41 @@ $ cat .git/config
 ```
 ````
 
-WARNING: **Limitation**  
+WARNING: **Limitation:**
 Wrapping the result is not possible when HTML output is enabled.
+
+## Change the console width
+
+To change the console width for the execution of a code block, use the `width` option.
+Internally, Markdown Exec will set the `COLUMNS` environment variable accordingly,
+and restore its previous value after execution.
+
+If the executed code doesn't support this environment variable,
+the default console width will be used (it could be the current width or some arbitrary value).
+
+````md exec="1" source="tabbed-left"
+```bash exec="1" width="10"
+echo $COLUMNS
+```
+
+```bash exec="1" width="1000"
+echo $COLUMNS
+```
+````
+
+## Change the working directory
+
+To change the working directory for the execution of a code block, use the `workdir` option.
+
+````md exec="1" source="tabbed-left"
+```bash exec="1"
+pwd
+```
+
+```bash exec="1" workdir=".."
+pwd
+```
+````
 
 ## Additional options
 
@@ -337,7 +380,7 @@ assert 1 + 1 == 11
 WARNING  -  markdown_exec: Execution of python code block 'print hello' exited with errors
 ```
 
-> TIP: **Titles act as IDs as well!**  
+> TIP: **Titles act as IDs as well!**
 > You *don't need* to provide an ID
 > if you already set a (Material for MkDocs) title:
 >
@@ -370,7 +413,7 @@ greet("Ping")
 ```
 ````
 
-WARNING: **Limitation**  
+WARNING: **Limitation:**
 Sessions only work with Python and Pycon syntax for now.
 
 ## Literate Markdown
@@ -392,9 +435,9 @@ That makes for a very meta-markdown markup:
 ```
 ````
 
-> TIP: **So power, such meta**  
+> TIP: **So power, such meta.**
 > The above example (both tabs) was entirely generated using *a literate code block in a literate code block* 🤯:
-> 
+>
 > `````md
 > ````md exec="1" source="tabbed-left"
 > ```md exec="1" source="material-block" title="Markdown link"

@@ -1,29 +1,17 @@
-"""Formatter for executing shell console code."""
+"""Deprecated. Import from `markdown_exec` directly."""
 
-from __future__ import annotations
+# YORE: Bump 2: Remove file.
 
-import textwrap
-from typing import TYPE_CHECKING, Any
+import warnings
+from typing import Any
 
-from markdown_exec.formatters.base import base_format
-from markdown_exec.formatters.sh import _run_sh
-from markdown_exec.logger import get_logger
-
-if TYPE_CHECKING:
-    from markupsafe import Markup
-
-logger = get_logger(__name__)
+from markdown_exec._internal.formatters import console
 
 
-def _transform_source(code: str) -> tuple[str, str]:
-    sh_lines = []
-    for line in code.split("\n"):
-        prompt = line[:2]
-        if prompt in {"$ ", "% "}:
-            sh_lines.append(line[2:])
-    sh_code = "\n".join(sh_lines)
-    return sh_code, textwrap.indent(sh_code, prompt)
-
-
-def _format_console(**kwargs: Any) -> Markup:
-    return base_format(language="console", run=_run_sh, transform_source=_transform_source, **kwargs)
+def __getattr__(name: str) -> Any:
+    warnings.warn(
+        "Importing from `markdown_exec.formatters.console` is deprecated. Import from `markdown_exec` directly.",
+        DeprecationWarning,
+        stacklevel=2,
+    )
+    return getattr(console, name)

@@ -38,7 +38,7 @@ The pyproject.toml file list the following packages as dependencies.
 docs = [
     "mkdocs>=1.3",                              ✅ mkdocs
     "mkdocs-coverage>=0.2",                     ❌ not packaged yet
-    "mkdocs-gen-files>=0.3",                    ✅ not packaged yet
+    "mkdocs-gen-files>=0.3",                    ✅ mkdocs-gen-files
     "mkdocs-literate-nav>=0.4",                 ✅ mkdocs-literate-nav
     "mkdocs-material>=7.3",                     ✅ mkdocs-material
     "mkdocs-section-index>=0.3",                ✅ mkdocs-section-index
@@ -51,7 +51,7 @@ docs = [
     "matplotlib>=3.5.2",                        ✅ python3-matplotlib
     "numpy>=1.23; python_version >= '3.8'",     ✅ python3-numpy
     "textual[dev]",                             ✅ python3-textual
-    "pytermgui>=6.3; python_version >= '3.8'",  ✅ not packaged yet
+    "pytermgui>=6.3; python_version >= '3.8'",  ✅ python3-pytermgui
 ]
 
- -- Carsten Schoenert <c.schoenert@t-online.de>  Sun, 21 Apr 2024 08:05:00 +0200
+ -- Carsten Schoenert <c.schoenert@t-online.de>  Sun, 26 May 2024 07:35:00 +0200

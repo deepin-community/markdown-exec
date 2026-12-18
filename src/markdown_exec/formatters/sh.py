@@ -1,32 +1,17 @@
-"""Formatter for executing shell code."""
+"""Deprecated. Import from `markdown_exec` directly."""
 
-from __future__ import annotations
+# YORE: Bump 2: Remove file.
 
-import subprocess
+import warnings
 from typing import Any
 
-from markdown_exec.formatters.base import ExecutionError, base_format
-from markdown_exec.rendering import code_block
+from markdown_exec._internal.formatters import sh
 
 
-def _run_sh(
-    code: str,
-    returncode: int | None = None,
-    session: str | None = None,  # noqa: ARG001
-    id: str | None = None,  # noqa: A002,ARG001
-    **extra: str,
-) -> str:
-    process = subprocess.run(
-        ["sh", "-c", code],  # noqa: S603,S607
-        stdout=subprocess.PIPE,
-        stderr=subprocess.STDOUT,
-        text=True,
-        check=False,
+def __getattr__(name: str) -> Any:
+    warnings.warn(
+        "Importing from `markdown_exec.formatters.sh` is deprecated. Import from `markdown_exec` directly.",
+        DeprecationWarning,
+        stacklevel=2,
     )
-    if process.returncode != returncode:
-        raise ExecutionError(code_block("sh", process.stdout, **extra), process.returncode)
-    return process.stdout
-
-
-def _format_sh(**kwargs: Any) -> str:
-    return base_format(language="sh", run=_run_sh, **kwargs)
+    return getattr(sh, name)
