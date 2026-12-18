@@ -1,3 +1,53 @@
+markdown-exec (1.10.3-1) unstable; urgency=medium
+
+  * [58d2a01] New upstream version 1.10.3
+
+ -- Carsten Schoenert <c.schoenert@t-online.de>  Thu, 10 Apr 2025 16:32:23 +0200
+
+markdown-exec (1.10.2-1) unstable; urgency=medium
+
+  * [0a15fa5] New upstream version 1.10.2
+  * [2aa0b4b] d/control: Add new needed B-D for tests
+  * [061d1bb] autopkgtest: Add additional needed packages for tests
+
+ -- Carsten Schoenert <c.schoenert@t-online.de>  Sat, 22 Mar 2025 14:06:54 +0200
+
+markdown-exec (1.10.1-1) unstable; urgency=medium
+
+  * [f038660] New upstream version 1.10.1
+  * [9e6e13b] d/control: Bump Standards-Version to 4.7.2
+  * [e9b95c9] d/copyright: Update year data
+  * [2e2590c] d/rules: Drop assignment PYBUILD_SYSTEM=pybuild
+  * [77eef2a] d/rules: Also clean out .mypy_cache folder on dh_clean
+
+ -- Carsten Schoenert <c.schoenert@t-online.de>  Tue, 18 Mar 2025 18:17:01 +0200
+
+markdown-exec (1.10.0-1) unstable; urgency=medium
+
+  * [8daa0e3] New upstream version 1.10.0
+
+ -- Carsten Schoenert <c.schoenert@t-online.de>  Sat, 14 Dec 2024 13:11:41 +0200
+
+markdown-exec (1.9.3-1) unstable; urgency=medium
+
+  * [8279260] New upstream version 1.9.3
+
+ -- Carsten Schoenert <c.schoenert@t-online.de>  Fri, 13 Sep 2024 17:36:38 +0200
+
+markdown-exec (1.9.2-1) unstable; urgency=medium
+
+  * [bd27598] New upstream version 1.9.2
+  * [9f43d27] d/control: Add my name to the uploaders
+
+ -- Abhinav Krishna C K <me@abhy.me>  Sun, 23 Jun 2024 00:42:23 +0530
+
+markdown-exec (1.8.3-1) unstable; urgency=medium
+
+  * [649371d] New upstream version 1.8.3
+  * [701168e] d/README.source: Correct comment to usable packages
+
+ -- Carsten Schoenert <c.schoenert@t-online.de>  Sun, 26 May 2024 07:48:05 +0200
+
 markdown-exec (1.8.1-1) unstable; urgency=medium
 
   * [b78cee2] New upstream version 1.8.1

@@ -1,11 +1,17 @@
-"""Formatter for literate Markdown."""
+"""Deprecated. Import from `markdown_exec` directly."""
 
-from __future__ import annotations
+# YORE: Bump 2: Remove file.
 
+import warnings
 from typing import Any
 
-from markdown_exec.formatters.base import base_format
+from markdown_exec._internal.formatters import markdown
 
 
-def _format_markdown(**kwargs: Any) -> str:
-    return base_format(language="md", run=lambda code, **_: code, **kwargs)
+def __getattr__(name: str) -> Any:
+    warnings.warn(
+        "Importing from `markdown_exec.formatters.markdown` is deprecated. Import from `markdown_exec` directly.",
+        DeprecationWarning,
+        stacklevel=2,
+    )
+    return getattr(markdown, name)

@@ -8,7 +8,7 @@ Everything runs on the client side. The first time Pyodide is loaded by the brow
 can be a bit long, but then it will be cached and the next time you load the page
 it will be much faster.
 
-Click the "Run" button in the top-right corner, or hit ++ctrl+enter++ to run the code.
+Click the **:material-play: Run** button in the top-right corner, or hit ++ctrl+enter++ to run the code.
 You can install packages with Micropip:
 
 ````md exec="1" source="tabbed-right" tabs="Markdown|Rendered"
@@ -32,6 +32,18 @@ cowsay.cow("Hello World")
 
 Packages installed with Micropip are cached by the browser as well,
 making future installations much faster.
+
+## Pyodide version
+
+You can select a specific Pyodide version with the `version` option:
+
+````md
+```pyodide version="0.26.4"
+print("Hello.")
+```
+````
+
+NOTE: **All Pyodide blocks on the same page should use the same version!**
 
 ## Sessions
 
@@ -82,3 +94,77 @@ import dependenpy
 print("OK!")
 ```
 ````
+
+## Excluding assets
+
+When you add a Pyodide fence to a page,
+Markdown Exec will inject `<script>` and `<link>` tags
+to load Javascript and CSS assets.
+If you add multiple Pyodide fences to the same page,
+the same assets will be included many times.
+The browser is clever enough not to re-download them everytime
+(they are cached), but we can still avoid re-injecting assets
+to make the HTML page smaller and faster.
+
+````md
+```pyodide assets="no"
+print("hello")
+```
+````
+
+**Make sure that at least one Pyodide fence per page injects the assets.**
+
+## Editor themes
+
+The editor provided by [Ace](https://ace.c9.io/) supports different color themes.
+The complete list can be found here: https://github.com/ajaxorg/ace/tree/master/src/theme.
+
+To use a specific theme for both light and dark schemes, use the `theme` option on the Pyodide code block:
+
+````md
+```pyodide theme="ambiance"
+print("hello")
+```
+````
+
+To specify different themes for the light and dark schemes, separate them with a comma:
+
+````md
+```pyodide theme="ambiance,chaos"
+print("hello")
+```
+````
+
+See all previews below.
+
+```python exec="1"
+import subprocess
+from textwrap import dedent
+
+theme_files = subprocess.check_output(["gh", "api", "/repos/ajaxorg/ace/contents/src/theme", "--jq", ".[].name"], text=True)
+themes = [theme_file[:-3] for theme_file in theme_files.splitlines() if not theme_file.endswith("-css.js")]
+for theme in themes:
+    print(f"### `{theme}`")
+    print(
+        dedent(
+            f'''
+            ```pyodide theme="{theme}" assets="no"
+            from typing import Iterator
+
+            # This is an example
+            class Math:
+                @staticmethod
+                def fib(n: int) -> Iterator[int]:
+                    """Fibonacci series up to n."""
+                    a, b = 0, 1
+                    while a < n:
+                        yield a
+                        a, b = b, a + b
+
+            result = sum(Math.fib(42))
+            print(f"The answer is {{result}}")
+            ```
+            '''
+        )
+    )
+```

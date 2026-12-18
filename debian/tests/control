@@ -1,7 +1,11 @@
 Tests:
- upstream-tests
+ upstream-tests,
 Depends:
+ mkdocs,
+ mkdocstrings,
  python3-all,
+ python3-griffe,
  python3-pytest,
  @,
-Restrictions: allow-stderr
+Restrictions:
+ allow-stderr,

@@ -6,7 +6,7 @@ from markdown import Markdown
 from markdown_exec import formatter, formatters, validator
 
 
-@pytest.fixture()
+@pytest.fixture
 def md() -> Markdown:
     """Return a Markdown instance.
 
@@ -23,6 +23,6 @@ def md() -> Markdown:
         for language in formatters
     ]
     return Markdown(
-        extensions=["pymdownx.superfences"],
+        extensions=["pymdownx.superfences", "pymdownx.tabbed"],
         extension_configs={"pymdownx.superfences": {"custom_fences": fences}},
     )

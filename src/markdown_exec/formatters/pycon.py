@@ -1,29 +1,17 @@
-"""Formatter for executing `pycon` code."""
+"""Deprecated. Import from `markdown_exec` directly."""
 
-from __future__ import annotations
+# YORE: Bump 2: Remove file.
 
-from typing import TYPE_CHECKING, Any
+import warnings
+from typing import Any
 
-from markdown_exec.formatters.base import base_format
-from markdown_exec.formatters.python import _run_python
-from markdown_exec.logger import get_logger
-
-if TYPE_CHECKING:
-    from markupsafe import Markup
-
-logger = get_logger(__name__)
+from markdown_exec._internal.formatters import pycon
 
 
-def _transform_source(code: str) -> tuple[str, str]:
-    python_lines = []
-    pycon_lines = []
-    for line in code.split("\n"):
-        if line.startswith((">>> ", "... ")):
-            pycon_lines.append(line)
-            python_lines.append(line[4:])
-    python_code = "\n".join(python_lines)
-    return python_code, "\n".join(pycon_lines)
-
-
-def _format_pycon(**kwargs: Any) -> Markup:
-    return base_format(language="pycon", run=_run_python, transform_source=_transform_source, **kwargs)
+def __getattr__(name: str) -> Any:
+    warnings.warn(
+        "Importing from `markdown_exec.formatters.pycon` is deprecated. Import from `markdown_exec` directly.",
+        DeprecationWarning,
+        stacklevel=2,
+    )
+    return getattr(pycon, name)
